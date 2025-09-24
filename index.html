@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Personal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary-pink: #d81b60; /* Rosa Intenso */
+            --color-secondary-pink: #f48fb1; /* Rosa Medio */
+            --color-tertiary-pink: #f8bbd0; /* Rosa Claro */
+            --color-background-soft: #ffebee; /* Rosa Muy Suave */
+            --color-text-dark: #4a142c; /* Tono Oscuro para Texto */
+            --color-text-light: #6a1b9a; /* Un toque de contraste */
+            --color-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background-soft);
+            color: var(--color-text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* --- Header --- */
+        .header {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(45deg, var(--color-primary-pink), var(--color-secondary-pink));
+            color: var(--color-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header p {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        /* --- Efecto de fondo animado en el header --- */
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.15); /* Blanco semi-transparente para un efecto más suave */
+            transform: scale(0);
+            border-radius: 50%;
+            animation: scaleIn 2s ease-out forwards;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1.5); }
+        }
+
+        /* --- Secciones de Proyectos --- */
+        .projects-section {
+            padding: 3rem 0;
+        }
+
+        .projects-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--color-primary-pink);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .projects-section h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background-color: var(--color-secondary-pink);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .project-card {
+            background-color: var(--color-white);
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08); /* Sombra más suave */
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15); /* Sombra al hover más pronunciada */
+        }
+
+        .project-card-image {
+            width: 100%;
+            height: 250px;
+            background-color: var(--color-tertiary-pink); /* Fondo de imagen rosa claro */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: var(--color-primary-pink);
+            font-weight: bold;
+            overflow: hidden;
+        }
+        
+        .project-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-card-content {
+            padding: 2rem;
+        }
+
+        .project-card-content h3 {
+            margin-top: 0;
+            color: var(--color-primary-pink);
+            font-size: 1.75rem;
+        }
+
+        .project-card-content p {
+            color: var(--color-text-dark);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            background-color: var(--color-primary-pink);
+            color: var(--color-tertiary-pink); /* Texto del footer en rosa claro */
+            font-size: 0.9rem;
+        }
+
+        /* --- Efecto de animar las tarjetas al hacer scroll --- */
+        .hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Responsive design --- */
+        @media (min-width: 768px) {
+            .projects-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>Elsi sarai Bolaina Sanchez </h1>
+            <p>Matrícula: 212H17208</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="projects-section">
+            <div class="container">
+                <h2>Mis Proyectos</h2>
+                <div class="projects-grid">
+                    
+                    <div class="project-card hidden">
+                        <div class="project-card-image">
+                             Sistema de Gestión de Inventario
+                        </div>
+                        <div class="project-card-content">
+                            <h3>Sistema de Gestión de Inventario</h3>
+                            <p>Desarrollé un sistema web para gestionar el inventario de una pequeña empresa. Utilicé **Python** (con Django) en el backend y **HTML/CSS/JavaScript** en el frontend. El proyecto incluyó la creación de una base de datos, autenticación de usuarios y reportes en tiempo real.</p>
+                        </div>
+                    </div>
+
+                    <div class="project-card hidden">
+                        <div class="project-card-image">
+                            Aplicación Móvil de Recetas
+                        </div>
+                        <div class="project-card-content">
+                            <h3>Aplicación Móvil de Recetas</h3>
+                            <p>Creé una aplicación móvil con **React Native** que permite a los usuarios buscar, guardar y compartir recetas. El proyecto incluyó la integración con una API de recetas, navegación entre pantallas y manejo de estado de la aplicación.</p>
+                        </div>
+                    </div>
+
+                    <div class="project-card hidden">
+                        <div class="project-card-image">
+                            Sitio Web de Portafolio Dinámico
+                        </div>
+                        <div class="project-card-content">
+                            <h3>Sitio Web de Portafolio Dinámico</h3>
+                            <p>Diseñé y desarrollé un sitio web de portafolio utilizando **HTML, CSS (con SASS)** y **JavaScript**. Implementé animaciones con **GSAP** y transiciones suaves para una experiencia de usuario interactiva y fluida.</p>
+                        </div>
+                    </div>
+
+                    <div class="project-card hidden">
+                        <div class="project-card-image">
+                            Análisis de Datos de Venta
+                        </div>
+                        <div class="project-card-content">
+                            <h3>Análisis de Datos de Venta</h3>
+                            <p>Realicé un proyecto de análisis de datos usando **Python** con las librerías **Pandas, Matplotlib y Seaborn**. El objetivo fue identificar tendencias de venta, patrones de consumo y generar visualizaciones para presentar los hallazgos a una audiencia no técnica.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Elsi sarai Bolaina Sanchez . Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript para el efecto de scroll
+        document.addEventListener("DOMContentLoaded", function() {
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1 // 10% del elemento visible para activar
+            });
+
+            document.querySelectorAll('.project-card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+
+</body>
+</html>
